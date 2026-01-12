@@ -1,6 +1,6 @@
 package com.example.TayJava.DTO.request;
 
-import com.example.TayJava.util.PhoneNumber;
+import com.example.TayJava.util.*;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.validation.constraints.*;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -8,6 +8,8 @@ import org.springframework.format.annotation.DateTimeFormat;
 import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
+
+import static com.example.TayJava.util.Gender.*;
 
 public class UserRequestDTO implements Serializable {
     @NotBlank(message = "hello")
@@ -21,8 +23,12 @@ public class UserRequestDTO implements Serializable {
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     @JsonFormat(pattern = "MM/dd/yyyy")
     private Date dateOfBirth;
-//    @NotEmpty
-    private List<String> permission;
+    @NotEmpty
+    private List<String>permission;
+    @EnumPattern(name = "status",regexp = "ACTIVE|INACTIVE|NONE")
+    private UserStatus status;
+    @GenderSubset(anyOf = {MALE,FEMALE,OTHER})
+    private Gender gender;
     public UserRequestDTO(String firstName, String lastName, String phone, String email) {
         this.firstName = firstName;
         this.lastName = lastName;
@@ -30,7 +36,6 @@ public class UserRequestDTO implements Serializable {
         this.email = email;
 
     }
-
     public String getFirstName() {
         return firstName;
     }
@@ -47,11 +52,23 @@ public class UserRequestDTO implements Serializable {
         return dateOfBirth;
     }
 
+    public Gender getGender() {
+        return gender;
+    }
+
     public String getEmail() {
         return email;
     }
     public String toString()
     {
         return this.firstName + " " + this.lastName + " " + this.phone + " " + this.email + " " + this.dateOfBirth + " " + this.permission;
+    }
+
+    public List<String> getPermission() {
+        return permission;
+    }
+
+    public UserStatus getStatus() {
+        return status;
     }
 }
