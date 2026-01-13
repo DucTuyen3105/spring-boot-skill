@@ -1,4 +1,4 @@
-package com.example.TayJava.LocalResolver;
+package com.example.TayJava.Configuration;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.i18n.LocaleContextHolder;

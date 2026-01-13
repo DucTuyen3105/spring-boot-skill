@@ -1,4 +1,4 @@
-package com.example.TayJava.LocalResolver;
+package com.example.TayJava.Configuration;
 
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;

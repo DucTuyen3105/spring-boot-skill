@@ -1,19 +1,15 @@
 package com.example.TayJava.Controller;
 
-import com.example.TayJava.DTO.request.SampleDTO;
 import com.example.TayJava.DTO.request.UserRequestDTO;
 import com.example.TayJava.DTO.response.ResponseData;
 import com.example.TayJava.DTO.response.ResponseError;
-import com.example.TayJava.DTO.response.ResponseSuccess;
-import com.example.TayJava.LocalResolver.Translator;
+import com.example.TayJava.Configuration.Translator;
 import com.example.TayJava.Service.UserService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.tomcat.util.http.parser.HttpParser;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Controller;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,8 +22,8 @@ import java.util.List;
 public class UserController {
     @Autowired
     private UserService userService;
-//    @PostMapping("")
-    @PostMapping(value = "",headers = "apiKey=v1.0")
+    @PostMapping("")
+//    @PostMapping(value = "",headers = "apiKey=v1.0")
 //    @ResponseStatus(HttpStatus.OK)
     public ResponseData<Integer> addUser(@Valid @RequestBody UserRequestDTO userRequestDTO)
     {
