@@ -5,6 +5,7 @@ import com.example.TayJava.DTO.request.UserRequestDTO;
 import com.example.TayJava.DTO.response.ResponseData;
 import com.example.TayJava.DTO.response.ResponseError;
 import com.example.TayJava.DTO.response.ResponseSuccess;
+import com.example.TayJava.LocalResolver.Translator;
 import com.example.TayJava.Service.UserService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
@@ -34,7 +35,7 @@ public class UserController {
             System.out.println(userRequestDTO);
             userService.addUser(userRequestDTO);
 
-            return new ResponseData<>(HttpStatus.CREATED.value(),"User added successfully",1);
+            return new ResponseData<>(HttpStatus.CREATED.value(), Translator.toLocale("user.add.success"),1);
         }catch (Exception e)
         {
             return new ResponseError(HttpStatus.BAD_REQUEST.value(),e.getMessage());
