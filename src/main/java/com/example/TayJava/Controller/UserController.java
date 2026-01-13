@@ -1,34 +1,51 @@
 package com.example.TayJava.Controller;
 
+import com.example.TayJava.DTO.request.SampleDTO;
 import com.example.TayJava.DTO.request.UserRequestDTO;
 import com.example.TayJava.DTO.response.ResponseData;
 import com.example.TayJava.DTO.response.ResponseError;
 import com.example.TayJava.DTO.response.ResponseSuccess;
+import com.example.TayJava.Service.UserService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.tomcat.util.http.parser.HttpParser;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/user")
+@Validated
+@Slf4j
 public class UserController {
+    @Autowired
+    private UserService userService;
 //    @PostMapping("")
     @PostMapping(value = "",headers = "apiKey=v1.0")
 //    @ResponseStatus(HttpStatus.OK)
     public ResponseData<Integer> addUser(@Valid @RequestBody UserRequestDTO userRequestDTO)
     {
-        System.out.println(userRequestDTO);
-//        return new ResponseData<>(HttpStatus.CREATED.value(),"User added successfully",1);
-        return new ResponseError(HttpStatus.CREATED.value(),"cannot create user");
+        try{
+            System.out.println(userRequestDTO);
+            userService.addUser(userRequestDTO);
+
+            return new ResponseData<>(HttpStatus.CREATED.value(),"User added successfully",1);
+        }catch (Exception e)
+        {
+            return new ResponseError(HttpStatus.BAD_REQUEST.value(),e.getMessage());
+        }
+
+    //        return new ResponseError(HttpStatus.CREATED.value(),"cannot create user");
     }
     //* bat buoc phai truyen body
     @PutMapping("/{userId}")
 //    @ResponseStatus(HttpStatus.ACCEPTED)
-    public ResponseData<?> updateUser(@Min (10)@PathVariable("userId") int id, @RequestBody(required = false) UserRequestDTO userRequestDTO)
+    public ResponseData<?> updateUser( @Min (value = 10,message = "user id > 10")@PathVariable("userId") int id, @RequestBody(required = false) UserRequestDTO userRequestDTO)
     {
         System.out.println(id);
         System.out.println(userRequestDTO);
@@ -56,11 +73,10 @@ public class UserController {
         return new ResponseData<>(HttpStatus.NO_CONTENT.value(),"get user",new UserRequestDTO("Nguyen Duc","Tuyen","0903492068","ductuyenn15@gmail.com"));
     }
     @GetMapping("")
-    public ResponseSuccess getAllUser(@RequestParam(defaultValue = "1",required = false) int pageNo,@RequestParam(defaultValue = "1",required = false)int pageSize)
-    {
-        System.out.println(pageNo);
-        System.out.println(pageSize);
-
-        return new ResponseSuccess(HttpStatus.NO_CONTENT,"User",List.of(new UserRequestDTO("Nguyen Duc","Tuyen","0903492068","ductuyenn15@gmail.com"),new UserRequestDTO("Nguyen Duc","Tuyen","0903492068","ductuyenn15@gmail.com")));
+    public ResponseData<List<UserRequestDTO>> getAllUser(@RequestParam(defaultValue = "0", required = false) int pageNo,
+                                                         @Min(10) @RequestParam(defaultValue = "20", required = false) int pageSize) {
+        System.out.println("Request get all of users");
+        return new ResponseData<>(HttpStatus.OK.value(), "users", List.of(new UserRequestDTO("Tay", "Java", "admin@tayjava.vn", "0123456789"),
+                new UserRequestDTO("Leo", "Messi", "leomessi@email.com", "0123456456")));
     }
 }

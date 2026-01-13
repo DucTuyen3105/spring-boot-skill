@@ -12,7 +12,7 @@ import java.util.List;
 import static com.example.TayJava.util.Gender.*;
 
 public class UserRequestDTO implements Serializable {
-    @NotBlank(message = "hello")
+    @NotBlank(message = "Name not blank")
     private String firstName;
     private String lastName;
 //    @Pattern(regexp = "^\\d{10}$", message = "phone invalid format")
